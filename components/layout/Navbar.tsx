@@ -50,11 +50,11 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-[200] transition-all duration-500"
         style={{
           background: scrolled
-            ? 'rgba(11, 37, 69, 0.97)'
+            ? 'rgba(250,250,248,0.97)'
             : 'transparent',
           backdropFilter: scrolled ? 'blur(20px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(201,169,110,0.15)' : '1px solid transparent',
-          boxShadow: scrolled ? '0 4px 40px rgba(7,24,48,0.4)' : 'none',
+          borderBottom: scrolled ? '1px solid rgba(11,37,69,0.08)' : '1px solid transparent',
+          boxShadow: scrolled ? '0 4px 32px rgba(11,37,69,0.06)' : 'none',
         }}
       >
         <nav className="max-w-[1440px] mx-auto flex items-center justify-between px-6 md:px-12 h-20">
@@ -70,7 +70,7 @@ export function Navbar() {
                 fontSize: '1.1rem',
                 fontWeight: 400,
                 letterSpacing: '0.18em',
-                color: '#FAF6F0',
+                color: '#0B2545',
               }}
             >
               MAISON
@@ -102,12 +102,12 @@ export function Navbar() {
                     fontWeight: 400,
                     letterSpacing: '0.18em',
                     textTransform: 'uppercase',
-                    color: 'rgba(250,246,240,0.65)',
+                    color: 'rgba(11,37,69,0.5)',
                     textDecoration: 'none',
                     transition: 'color 0.3s',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = '#FAF6F0' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(250,246,240,0.65)' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = '#0B2545' }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(11,37,69,0.5)' }}
                 >
                   {l.label}
                   <span
@@ -127,7 +127,7 @@ export function Navbar() {
                 fontSize: '0.65rem',
                 fontWeight: 400,
                 letterSpacing: '0.15em',
-                color: 'rgba(201,169,110,0.7)',
+                color: 'rgba(201,169,110,0.85)',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
@@ -147,7 +147,7 @@ export function Navbar() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? 'Chiudi menu' : 'Apri menu'}
             aria-expanded={menuOpen}
-            style={{ color: '#FAF6F0', background: 'none', border: 'none' }}
+            style={{ color: '#0B2545', background: 'none', border: 'none' }}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>

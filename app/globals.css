@@ -357,14 +357,14 @@ body {
   gap: 0.5rem;
   padding: 0.875rem 2rem;
   background: transparent;
-  color: var(--color-cream);
+  color: rgba(11,37,69,0.65);
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid rgba(250, 246, 240, 0.35);
+  border: 1px solid rgba(11,37,69,0.2);
   cursor: pointer;
   transition: border-color 0.3s, color 0.3s, background 0.3s;
 }
@@ -454,8 +454,8 @@ body {
 /* ─── SCROLLBAR ─────────────────────────────────────────────────────────────── */
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--color-navy-dark); }
-::-webkit-scrollbar-thumb { background: var(--color-gold-dark); border-radius: 2px; }
+::-webkit-scrollbar-track { background: #F0EBE3; }
+::-webkit-scrollbar-thumb { background: rgba(201,169,110,0.5); border-radius: 2px; }
 
 /* ─── SELECTION ─────────────────────────────────────────────────────────────── */
 
