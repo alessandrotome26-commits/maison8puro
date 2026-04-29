@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getProductBySlug, products, lineInfo } from '@/lib/products'
-import { INCIList } from '@/components/products/INCIList'
+import { ProductDetailTabs } from '@/components/products/ProductDetailTabs'
 import { ProductCard } from '@/components/products/ProductCard'
 
 export async function generateStaticParams() {
@@ -213,50 +213,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 {product.description}
               </p>
 
-              {/* Benefits */}
-              <div className="mb-6">
-                <p className="eyebrow mb-3" style={{ fontSize: '0.6rem' }}>Benefici</p>
-                <ul className="space-y-2 list-none">
-                  {product.benefits.map((b) => (
-                    <li
-                      key={b}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        fontFamily: "'DM Sans', sans-serif",
-                        fontSize: '0.82rem',
-                        color: '#2A2A2A',
-                      }}
-                    >
-                      <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#C9A96E', flexShrink: 0 }} aria-hidden="true" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Usage */}
-              <div
-                className="mb-6 p-4"
-                style={{
-                  background: 'rgba(11,37,69,0.04)',
-                  borderLeft: '2px solid rgba(201,169,110,0.4)',
-                  borderRadius: '0 2px 2px 0',
-                }}
-              >
-                <p className="eyebrow mb-2" style={{ fontSize: '0.58rem' }}>Come si usa</p>
-                <p
-                  style={{
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: '0.82rem',
-                    lineHeight: 1.7,
-                    color: '#5A4A3A',
-                  }}
-                >
-                  {product.usage}
-                </p>
-              </div>
 
               {/* Price + CTA */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
@@ -291,9 +247,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 </Link>
               </div>
 
-              {/* INCI */}
-              <div className="mt-8">
-                <INCIList inci={product.inci} keyIngredients={product.keyIngredients} />
+              {/* Tabs: Benefici / Come si usa / Ingredienti */}
+              <div className="mt-6">
+                <ProductDetailTabs
+                  benefits={product.benefits}
+                  usage={product.usage}
+                  inci={product.inci}
+                  keyIngredients={product.keyIngredients}
+                  lineColor={info.color}
+                />
               </div>
             </div>
           </div>
