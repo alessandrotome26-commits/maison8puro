@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { content } from '@/lib/content'
+import { fadeUp, staggerContainer } from '@/lib/animations'
 
 const stats = content.it.stats
 
@@ -72,6 +74,8 @@ function StatItem({ value, suffix, label, started }: { value: number; suffix: st
 export function StatsSection() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const [started, setStarted] = useState(false)
+  const animRef = useRef(null)
+  const animInView = useInView(animRef, { once: true, amount: 0.1 })
 
   useEffect(() => {
     const el = sectionRef.current
@@ -108,15 +112,15 @@ export function StatsSection() {
           I Numeri della Purezza
         </p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
+        <motion.div
+          ref={animRef}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={animInView ? 'visible' : 'hidden'}
+        >
           {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className="relative"
-              style={{
-                animation: `fade-up 0.8s cubic-bezier(0.25,0.46,0.45,0.94) ${i * 0.12}s both`,
-              }}
-            >
+            <motion.div key={stat.label} className="relative" variants={fadeUp}>
               {i > 0 && (
                 <div
                   className="absolute left-0 top-1/4 bottom-1/4 w-px hidden lg:block"
@@ -130,9 +134,9 @@ export function StatsSection() {
                 label={stat.label}
                 started={started}
               />
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       <div

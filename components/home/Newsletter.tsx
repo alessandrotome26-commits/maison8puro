@@ -1,13 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { content } from '@/lib/content'
+import { fadeUp, staggerContainer } from '@/lib/animations'
 
 const c = content.it.newsletter
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle')
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.2 })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -32,32 +36,20 @@ export function Newsletter() {
       </div>
 
       <div className="relative max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-28">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow mb-4 scroll-reveal">{c.eyebrow}</p>
-          <h2
-            className="scroll-reveal-delay-1 mb-4"
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
-              fontWeight: 300,
-              lineHeight: 1.1,
-              color: '#0B2545',
-            }}
-          >
+        <motion.div
+          ref={ref}
+          className="max-w-2xl mx-auto text-center"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+        >
+          <motion.p className="eyebrow mb-4" variants={fadeUp}>{c.eyebrow}</motion.p>
+          <motion.h2 variants={fadeUp} className="mb-4" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', fontWeight: 300, lineHeight: 1.1, color: '#0B2545' }}>
             {c.title}
-          </h2>
-          <p
-            className="scroll-reveal-delay-2 mb-10"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '0.95rem',
-              fontWeight: 300,
-              lineHeight: 1.7,
-              color: '#8A7B6E',
-            }}
-          >
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mb-10" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.95rem', fontWeight: 300, lineHeight: 1.7, color: '#8A7B6E' }}>
             {c.subtitle}
-          </p>
+          </motion.p>
 
           {status === 'success' ? (
             <div
@@ -80,9 +72,10 @@ export function Newsletter() {
               </p>
             </div>
           ) : (
-            <form
+            <motion.form
+              variants={fadeUp}
               onSubmit={handleSubmit}
-              className="scroll-reveal flex flex-col sm:flex-row gap-0 max-w-md mx-auto"
+              className="flex flex-col sm:flex-row gap-0 max-w-md mx-auto"
             >
               <label htmlFor="newsletter-email" className="sr-only">
                 {c.placeholder}
@@ -122,7 +115,7 @@ export function Newsletter() {
                   c.cta
                 )}
               </button>
-            </form>
+            </motion.form>
           )}
 
           <p
@@ -136,7 +129,7 @@ export function Newsletter() {
           >
             {c.privacy}
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

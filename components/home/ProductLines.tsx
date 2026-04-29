@@ -3,8 +3,10 @@
 import { useState, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { motion, useInView } from 'framer-motion'
 import { lineInfo } from '@/lib/products'
 import { content } from '@/lib/content'
+import { fadeUp, scaleUp, staggerContainer } from '@/lib/animations'
 
 const c = content.it.productLines
 
@@ -42,6 +44,10 @@ const LINES = [
 export function ProductLines() {
   const [hovered, setHovered] = useState<number | null>(null)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const headerRef = useRef(null)
+  const gridRef = useRef(null)
+  const headerInView = useInView(headerRef, { once: true, amount: 0.2 })
+  const gridInView = useInView(gridRef, { once: true, amount: 0.05 })
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>, idx: number) => {
     const card = cardRefs.current[idx]
@@ -69,41 +75,37 @@ export function ProductLines() {
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-24 md:py-32">
         {/* Header */}
-        <div className="text-center mb-16">
-          <p className="eyebrow mb-4 scroll-reveal">{c.eyebrow}</p>
-          <h2
-            className="display-lg scroll-reveal-delay-1"
-            style={{ color: '#0B2545' }}
-          >
-            {c.title}
-          </h2>
-          <p
-            className="scroll-reveal-delay-2"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '1rem',
-              fontWeight: 300,
-              color: '#8A7B6E',
-              maxWidth: '52ch',
-              margin: '1.25rem auto 0',
-              lineHeight: 1.7,
-            }}
-          >
+        <motion.div
+          ref={headerRef}
+          className="text-center mb-16"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={headerInView ? 'visible' : 'hidden'}
+        >
+          <motion.p className="eyebrow mb-4" variants={fadeUp}>{c.eyebrow}</motion.p>
+          <motion.h2 className="display-lg" style={{ color: '#0B2545' }} variants={fadeUp}>{c.title}</motion.h2>
+          <motion.p variants={fadeUp} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '1rem', fontWeight: 300, color: '#8A7B6E', maxWidth: '52ch', margin: '1.25rem auto 0', lineHeight: 1.7 }}>
             {c.subtitle}
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         {/* Lines grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <motion.div
+          ref={gridRef}
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={gridInView ? 'visible' : 'hidden'}
+        >
           {LINES.map((line, i) => {
             const info = lineInfo[line.key]
             return (
-              <div
+              <motion.div
                 key={line.key}
                 ref={(el) => { cardRefs.current[i] = el }}
-                className="shimmer-card scroll-reveal-scale relative group cursor-pointer"
+                variants={scaleUp}
+                className="shimmer-card relative group cursor-pointer"
                 style={{
-                  animationDelay: `${i * 0.1}s`,
                   background: '#0B2545',
                   borderRadius: '2px',
                   overflow: 'hidden',
@@ -257,10 +259,10 @@ export function ProductLines() {
                     Esplora la linea <span>→</span>
                   </Link>
                 </div>
-              </div>
+              </motion.div>
             )
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

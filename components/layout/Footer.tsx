@@ -1,12 +1,18 @@
 'use client'
 
+import { useRef } from 'react'
 import Link from 'next/link'
 import { Share2, ExternalLink, Mail } from 'lucide-react'
+import { motion, useInView } from 'framer-motion'
 import { content } from '@/lib/content'
+import { fadeUp, staggerContainer } from '@/lib/animations'
 
 const c = content.it.footer
 
 export function Footer() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, amount: 0.05 })
+
   return (
     <footer
       className="relative overflow-hidden"
@@ -27,9 +33,15 @@ export function Footer() {
       />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+        <motion.div
+          ref={ref}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+        >
           {/* Brand column */}
-          <div className="lg:col-span-1">
+          <motion.div variants={fadeUp} className="lg:col-span-1">
             <div className="mb-5">
               <p
                 style={{
@@ -105,10 +117,10 @@ export function Footer() {
                 </button>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Company links */}
-          <div>
+          <motion.div variants={fadeUp}>
             <h3 className="eyebrow mb-5" style={{ color: 'rgba(201,169,110,0.7)', fontSize: '0.6rem' }}>
               Brand
             </h3>
@@ -132,10 +144,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Trade links */}
-          <div>
+          <motion.div variants={fadeUp}>
             <h3 className="eyebrow mb-5" style={{ color: 'rgba(201,169,110,0.7)', fontSize: '0.6rem' }}>
               Trade & B2B
             </h3>
@@ -159,10 +171,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Newsletter mini */}
-          <div>
+          <motion.div variants={fadeUp}>
             <h3 className="eyebrow mb-5" style={{ color: 'rgba(201,169,110,0.7)', fontSize: '0.6rem' }}>
               Newsletter
             </h3>
@@ -202,8 +214,8 @@ export function Footer() {
                 →
               </button>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8" style={{ borderTop: '1px solid rgba(201,169,110,0.08)' }}>
