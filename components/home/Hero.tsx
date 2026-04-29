@@ -265,117 +265,34 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Editorial product stack — right side ── */}
+      {/* ── Decorative 8 — right side ── */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[44%] hidden xl:flex items-center justify-center pointer-events-none"
-        style={{ animation: 'fade-in 1.4s cubic-bezier(0.25,0.46,0.45,0.94) 3s both' }}
+        className="absolute right-[-60px] top-1/2 -translate-y-1/2 hidden xl:block pointer-events-none"
+        style={{ animation: 'fade-in 2s ease 3.2s both' }}
         aria-hidden="true"
       >
-        <div className="relative" style={{ width: '400px', height: '500px' }}>
-
-          {/* Card 1 — back-left, Rigenerante */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '0px',
-              top: '80px',
-              width: '210px',
-              height: '270px',
-              transform: 'rotate(-7deg)',
-              zIndex: 1,
-              borderRadius: '2px',
-              overflow: 'hidden',
-              border: '1px solid rgba(201,169,110,0.18)',
-              boxShadow: '0 24px 60px rgba(4,14,28,0.55)',
-              opacity: 0.72,
-            }}
+        <svg
+          viewBox="0 0 320 480"
+          width="420"
+          height="630"
+          fill="none"
+          style={{ opacity: 0.07 }}
+        >
+          <text
+            x="50%"
+            y="52%"
+            dominantBaseline="middle"
+            textAnchor="middle"
+            fontFamily="Cormorant Garamond, serif"
+            fontWeight="300"
+            fontSize="480"
+            fill="none"
+            stroke="#C9A96E"
+            strokeWidth="1"
           >
-            <Image src="/images/linea-rigenerante.jpg" alt="" fill sizes="210px" className="object-cover" />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(4,14,28,0.35) 0%, rgba(4,14,28,0.1) 100%)' }} />
-          </div>
-
-          {/* Card 2 — front-center, Kit Universale (main) */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '90px',
-              top: '30px',
-              width: '240px',
-              height: '320px',
-              transform: 'rotate(2.5deg)',
-              zIndex: 3,
-              borderRadius: '2px',
-              overflow: 'hidden',
-              border: '1px solid rgba(201,169,110,0.38)',
-              boxShadow: '0 40px 80px rgba(4,14,28,0.7), 0 0 0 1px rgba(201,169,110,0.08)',
-            }}
-          >
-            <Image src="/images/kit-universale.jpg" alt="" fill sizes="240px" className="object-cover" priority />
-            {/* top gold shimmer */}
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', background: 'linear-gradient(90deg, transparent 0%, rgba(201,169,110,0.9) 50%, transparent 100%)' }} />
-            {/* bottom label */}
-            <div
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                padding: '16px 14px 12px',
-                background: 'linear-gradient(to top, rgba(4,14,28,0.85) 0%, transparent 100%)',
-              }}
-            >
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.5rem', letterSpacing: '0.28em', color: 'rgba(201,169,110,0.7)', textTransform: 'uppercase', margin: 0 }}>
-                Maison8Puro · Universale
-              </p>
-            </div>
-          </div>
-
-          {/* Card 3 — back-right, Pomposity */}
-          <div
-            style={{
-              position: 'absolute',
-              right: '0px',
-              bottom: '50px',
-              width: '190px',
-              height: '250px',
-              transform: 'rotate(6deg)',
-              zIndex: 2,
-              borderRadius: '2px',
-              overflow: 'hidden',
-              border: '1px solid rgba(201,169,110,0.14)',
-              boxShadow: '0 20px 50px rgba(4,14,28,0.5)',
-              opacity: 0.65,
-            }}
-          >
-            <Image src="/images/linea-pomposity.jpg" alt="" fill sizes="190px" className="object-cover" />
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(4,14,28,0.2)' }} />
-          </div>
-
-          {/* Glow pool beneath the stack */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '-30px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '320px',
-              height: '55px',
-              background: 'radial-gradient(ellipse, rgba(201,169,110,0.18) 0%, transparent 70%)',
-              filter: 'blur(18px)',
-            }}
-          />
-
-          {/* Left fade — blends stack into hero background */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(to right, rgba(4,14,28,0.9) 0%, transparent 28%)',
-              zIndex: 10,
-              pointerEvents: 'none',
-            }}
-          />
-        </div>
+            8
+          </text>
+        </svg>
       </div>
 
       {/* ── Scroll indicator ── */}
