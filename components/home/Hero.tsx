@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { content } from '@/lib/content'
+import { heroContainer, heroItem } from '@/lib/animations'
 
 const c = content.it.hero
 
@@ -68,7 +70,6 @@ function initHairCanvas(canvas: HTMLCanvasElement): () => void {
       let tx2 = s.x + sway2 * 0.72, ty2 = H * 0.63
       const tex = s.x + sway * 0.38
 
-      // Mouse repulsion — spring applied to both control points
       const R = 140, F = 70
       for (const [mx, my, fac] of [[tx1, ty1, 1], [tx2, ty2, 0.65]] as [number,number,number][]) {
         const dx = mx - mouse.x, dy = my - mouse.y
@@ -80,7 +81,6 @@ function initHairCanvas(canvas: HTMLCanvasElement): () => void {
         }
       }
 
-      // Spring physics
       const SP = 0.11, DMP = 0.74
       s.vx1 = (s.vx1 + (tx1 - s.cp1x) * SP) * DMP
       s.vy1 = (s.vy1 + (ty1 - s.cp1y) * SP) * DMP
@@ -124,7 +124,6 @@ function initHairCanvas(canvas: HTMLCanvasElement): () => void {
   }
 }
 
-// Magnetic button hook — cursor attracts button slightly
 function useMagnetic(ref: React.RefObject<HTMLElement | null>, strength = 0.35) {
   useEffect(() => {
     const el = ref.current
@@ -176,68 +175,31 @@ export function Hero() {
         background: 'linear-gradient(160deg, #FAFAF8 0%, #F5EEE6 55%, #FAF6F2 100%)',
       }}
     >
-      {/* ── Interactive hair canvas ── */}
+      {/* Canvas hair */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
       />
 
-      {/* ── Soft gold orb top-right ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', top: '-8%', right: '-6%',
-          width: '560px', height: '560px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(201,169,110,0.09) 0%, transparent 65%)',
-          filter: 'blur(50px)',
-          animation: 'blob-float-1 22s ease-in-out infinite',
-          willChange: 'transform',
-        }}
-      />
-      {/* ── Soft navy orb bottom-left ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', bottom: '5%', left: '-8%',
-          width: '420px', height: '420px', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(11,37,69,0.05) 0%, transparent 65%)',
-          filter: 'blur(60px)',
-          animation: 'blob-float-2 28s ease-in-out infinite',
-          willChange: 'transform',
-        }}
-      />
+      {/* Gold orb */}
+      <div aria-hidden="true" style={{ position: 'absolute', top: '-8%', right: '-6%', width: '560px', height: '560px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,169,110,0.09) 0%, transparent 65%)', filter: 'blur(50px)', animation: 'blob-float-1 22s ease-in-out infinite', willChange: 'transform' }} />
+      {/* Navy orb */}
+      <div aria-hidden="true" style={{ position: 'absolute', bottom: '5%', left: '-8%', width: '420px', height: '420px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(11,37,69,0.05) 0%, transparent 65%)', filter: 'blur(60px)', animation: 'blob-float-2 28s ease-in-out infinite', willChange: 'transform' }} />
 
-      {/* ── Big decorative 8 ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', right: '-50px', top: '50%',
-          transform: 'translateY(-50%)',
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: 'min(58vw, 680px)',
-          fontWeight: 300, lineHeight: 1,
-          color: 'rgba(11,37,69,0.038)',
-          pointerEvents: 'none', userSelect: 'none',
-          animation: 'fade-in 2s ease 3.2s both',
-        }}
-      >
+      {/* Decorative 8 */}
+      <div aria-hidden="true" style={{ position: 'absolute', right: '-50px', top: '50%', transform: 'translateY(-50%)', fontFamily: "'Cormorant Garamond', serif", fontSize: 'min(58vw, 680px)', fontWeight: 300, lineHeight: 1, color: 'rgba(11,37,69,0.038)', pointerEvents: 'none', userSelect: 'none', animation: 'fade-in 2s ease 1s both' }}>
         8
       </div>
 
-      {/* ── Vertical gold line — left accent ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', left: '5%', top: '20%', bottom: '20%',
-          width: '1px',
-          background: 'linear-gradient(to bottom, transparent 0%, rgba(201,169,110,0.3) 30%, rgba(201,169,110,0.3) 70%, transparent 100%)',
-          animation: 'fade-in 1.2s ease 3.5s both',
-        }}
-      />
+      {/* Vertical gold line */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '5%', top: '20%', bottom: '20%', width: '1px', background: 'linear-gradient(to bottom, transparent 0%, rgba(201,169,110,0.3) 30%, rgba(201,169,110,0.3) 70%, transparent 100%)', animation: 'fade-in 1.2s ease 1.5s both' }} />
 
-      {/* ── Main content ── */}
-      <div
+      {/* Main content — Framer Motion orchestrated */}
+      <motion.div
+        variants={heroContainer}
+        initial="hidden"
+        animate="visible"
         style={{
           position: 'relative', zIndex: 10,
           width: '100%', maxWidth: '1440px',
@@ -246,238 +208,95 @@ export function Hero() {
         }}
       >
         {/* Eyebrow */}
-        <div
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '12px',
-            marginBottom: '28px',
-            animation: 'fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 2.6s both',
-          }}
-        >
+        <motion.div variants={heroItem} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
           <div style={{ width: '20px', height: '1px', background: '#C9A96E', opacity: 0.9 }} />
-          <span style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '0.6rem',
-            fontWeight: 500, letterSpacing: '0.32em',
-            color: '#C9A96E', textTransform: 'uppercase',
-          }}>
+          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.6rem', fontWeight: 500, letterSpacing: '0.32em', color: '#C9A96E', textTransform: 'uppercase' }}>
             {c.badge}
           </span>
-        </div>
+        </motion.div>
 
-        {/* Headline — line-by-line clip reveal */}
-        <h1
+        {/* Headline */}
+        <motion.h1
+          variants={heroItem}
           aria-label={`${c.tagline} ${c.tagline2} ${c.tagline3}`}
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: 'clamp(4rem, 9.5vw, 8.5rem)',
-            fontWeight: 300, lineHeight: 0.9,
-            letterSpacing: '-0.025em',
-            margin: '0 0 32px',
-          }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(4rem, 9.5vw, 8.5rem)', fontWeight: 300, lineHeight: 0.9, letterSpacing: '-0.025em', margin: '0 0 32px' }}
         >
           {[
-            { text: c.tagline,  delay: '2.7s', style: { color: '#0B2545' } },
-            { text: c.tagline2, delay: '2.85s', style: { color: '#0B2545' } },
-            { text: c.tagline3, delay: '3.0s',  style: { color: '#C9A96E', fontStyle: 'italic' } },
-          ].map(({ text, delay, style }, i) => (
-            <span key={i} style={{ display: 'block', overflow: 'hidden', lineHeight: '1.05' }}>
-              <span
-                style={{
-                  display: 'block',
-                  animation: `slideUp 0.9s cubic-bezier(0.16,1,0.3,1) ${delay} both`,
-                  ...style,
-                }}
-              >
-                {text}
-              </span>
-            </span>
+            { text: c.tagline,  style: { color: '#0B2545' } },
+            { text: c.tagline2, style: { color: '#0B2545' } },
+            { text: c.tagline3, style: { color: '#C9A96E', fontStyle: 'italic' as const } },
+          ].map(({ text, style }, i) => (
+            <span key={i} style={{ display: 'block', ...style }}>{text}</span>
           ))}
-        </h1>
+        </motion.h1>
 
-        {/* Divider line */}
-        <div
-          style={{
-            width: '48px', height: '1px',
-            background: 'linear-gradient(90deg, #C9A96E, transparent)',
-            marginBottom: '24px',
-            animation: 'fade-in 1s ease 3.2s both',
-          }}
-        />
+        {/* Divider */}
+        <motion.div variants={heroItem} style={{ width: '48px', height: '1px', background: 'linear-gradient(90deg, #C9A96E, transparent)', marginBottom: '24px' }} />
 
         {/* Subtitle */}
-        <p
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 'clamp(0.9rem, 1.4vw, 1.05rem)',
-            fontWeight: 300, lineHeight: 1.75,
-            color: 'rgba(11,37,69,0.5)',
-            maxWidth: '46ch',
-            marginBottom: '44px',
-            animation: 'fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 3.3s both',
-          }}
+        <motion.p
+          variants={heroItem}
+          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(0.9rem, 1.4vw, 1.05rem)', fontWeight: 300, lineHeight: 1.75, color: 'rgba(11,37,69,0.5)', maxWidth: '46ch', marginBottom: '44px' }}
         >
           {c.subtitle}
-        </p>
+        </motion.p>
 
         {/* CTAs */}
-        <div
-          style={{
-            display: 'flex', flexWrap: 'wrap', gap: '16px',
-            animation: 'fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 3.5s both',
-          }}
-        >
+        <motion.div variants={heroItem} style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
           <Link
             ref={btn1Ref}
             href="/prodotti"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '15px 36px',
-              background: '#0B2545',
-              color: '#FAFAF8',
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '0.68rem', fontWeight: 500,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
-              textDecoration: 'none',
-              transition: 'background 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = '#1A3A6B'
-              e.currentTarget.style.boxShadow = '0 12px 40px rgba(11,37,69,0.2)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = '#0B2545'
-              e.currentTarget.style.boxShadow = 'none'
-            }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 36px', background: '#0B2545', color: '#FAFAF8', fontFamily: "'DM Sans', sans-serif", fontSize: '0.68rem', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', transition: 'background 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)' }}
+            onMouseEnter={e => { e.currentTarget.style.background = '#1A3A6B'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(11,37,69,0.2)' }}
+            onMouseLeave={e => { e.currentTarget.style.background = '#0B2545'; e.currentTarget.style.boxShadow = 'none' }}
           >
-            {c.cta}
-            <span style={{ fontSize: '1rem' }}>→</span>
+            {c.cta} <span style={{ fontSize: '1rem' }}>→</span>
           </Link>
-
           <Link
             ref={btn2Ref}
             href="/trade"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              padding: '14px 32px',
-              background: 'transparent',
-              color: 'rgba(11,37,69,0.65)',
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '0.68rem', fontWeight: 400,
-              letterSpacing: '0.2em', textTransform: 'uppercase',
-              textDecoration: 'none',
-              border: '1px solid rgba(11,37,69,0.2)',
-              transition: 'border-color 0.3s ease, color 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = '#C9A96E'
-              e.currentTarget.style.color = '#C9A96E'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = 'rgba(11,37,69,0.2)'
-              e.currentTarget.style.color = 'rgba(11,37,69,0.65)'
-            }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 32px', background: 'transparent', color: 'rgba(11,37,69,0.65)', fontFamily: "'DM Sans', sans-serif", fontSize: '0.68rem', fontWeight: 400, letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', border: '1px solid rgba(11,37,69,0.2)', transition: 'border-color 0.3s ease, color 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)' }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = '#C9A96E'; e.currentTarget.style.color = '#C9A96E' }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(11,37,69,0.2)'; e.currentTarget.style.color = 'rgba(11,37,69,0.65)' }}
           >
             {c.ctaSecondary}
           </Link>
-        </div>
+        </motion.div>
 
-        {/* Stats row */}
-        <div
-          style={{
-            display: 'flex', gap: '48px', marginTop: '72px',
-            animation: 'fade-up 0.8s cubic-bezier(0.22,1,0.36,1) 3.8s both',
-          }}
-        >
+        {/* Stats */}
+        <motion.div variants={heroItem} style={{ display: 'flex', gap: '48px', marginTop: '72px' }}>
           {[
             { n: '100%', label: 'Ingredienti naturali' },
             { n: '0',    label: 'SLES · Parabeni · Siliconi' },
             { n: '4',    label: 'Linee di trattamento' },
           ].map(({ n, label }) => (
             <div key={label}>
-              <p style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)',
-                fontWeight: 300, color: '#0B2545', lineHeight: 1,
-                marginBottom: '4px',
-              }}>
-                {n}
-              </p>
-              <p style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: '0.65rem', fontWeight: 400,
-                letterSpacing: '0.08em',
-                color: 'rgba(11,37,69,0.4)',
-              }}>
-                {label}
-              </p>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)', fontWeight: 300, color: '#0B2545', lineHeight: 1, marginBottom: '4px' }}>{n}</p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.65rem', fontWeight: 400, letterSpacing: '0.08em', color: 'rgba(11,37,69,0.4)' }}>{label}</p>
             </div>
           ))}
-        </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <div aria-hidden="true" style={{ position: 'absolute', bottom: '60px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', animation: 'fade-in 1s ease 2s both' }}>
+        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.55rem', letterSpacing: '0.28em', color: 'rgba(11,37,69,0.3)', textTransform: 'uppercase' }}>Scroll</span>
+        <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, rgba(11,37,69,0.4), transparent)', animation: 'scrollPulse 2s ease-in-out infinite' }} />
       </div>
 
-      {/* ── Scroll indicator ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', bottom: '60px', left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
-          animation: 'fade-in 1s ease 4.2s both',
-        }}
-      >
-        <span style={{
-          fontFamily: "'DM Sans', sans-serif",
-          fontSize: '0.55rem', letterSpacing: '0.28em',
-          color: 'rgba(11,37,69,0.3)', textTransform: 'uppercase',
-        }}>
-          Scroll
-        </span>
-        <div style={{
-          width: '1px', height: '40px',
-          background: 'linear-gradient(to bottom, rgba(11,37,69,0.4), transparent)',
-          animation: 'scrollPulse 2s ease-in-out infinite',
-        }} />
-      </div>
-
-      {/* ── Marquee strip ── */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0,
-          height: '44px',
-          borderTop: '1px solid rgba(11,37,69,0.08)',
-          background: 'rgba(245,238,230,0.85)',
-          backdropFilter: 'blur(12px)',
-          display: 'flex', alignItems: 'center',
-          overflow: 'hidden',
-        }}
-      >
+      {/* Marquee */}
+      <div aria-hidden="true" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '44px', borderTop: '1px solid rgba(11,37,69,0.08)', background: 'rgba(245,238,230,0.85)', backdropFilter: 'blur(12px)', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
         <div className="marquee-track" style={{ display: 'flex', alignItems: 'center' }}>
           {marqueeItems.map((item, i) => (
-            <span
-              key={i}
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: '0.58rem', fontWeight: 500,
-                letterSpacing: '0.26em', textTransform: 'uppercase',
-                color: i % 3 === 0 ? '#C9A96E' : 'rgba(11,37,69,0.35)',
-                padding: '0 28px',
-                whiteSpace: 'nowrap',
-              }}
-            >
+            <span key={i} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.58rem', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: i % 3 === 0 ? '#C9A96E' : 'rgba(11,37,69,0.35)', padding: '0 28px', whiteSpace: 'nowrap' }}>
               {item}
-              {i < marqueeItems.length - 1 && (
-                <span style={{ color: 'rgba(201,169,110,0.3)', margin: '0 4px' }}>·</span>
-              )}
+              {i < marqueeItems.length - 1 && <span style={{ color: 'rgba(201,169,110,0.3)', margin: '0 4px' }}>·</span>}
             </span>
           ))}
         </div>
       </div>
 
       <style>{`
-        @keyframes slideUp {
-          from { transform: translateY(105%); }
-          to   { transform: translateY(0); }
-        }
         @keyframes scrollPulse {
           0%, 100% { transform: scaleY(1); opacity: 0.5; }
           50%       { transform: scaleY(0.55); opacity: 0.2; }
