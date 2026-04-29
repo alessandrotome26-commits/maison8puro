@@ -18,6 +18,7 @@ export const products: Product[] = [
     benefits: ['Purifica senza aggressioni', 'Dona lucentezza immediata', 'Rinforza la struttura', 'Adatto a uso frequente'],
     gradient: 'linear-gradient(135deg, #C9A96E 0%, #E8C99A 40%, #D4763B 100%)',
     accentColor: '#C9A96E',
+    image: '/images/prodotto-universale.jpg',
   },
   {
     id: 'univ-conditioner',
@@ -35,6 +36,7 @@ export const products: Product[] = [
     benefits: ['Districante immediato', 'Sigilla le cuticole', 'Effetto anti-crespo', 'Lucentezza a specchio'],
     gradient: 'linear-gradient(135deg, #D4763B 0%, #C9A96E 60%, #E8C99A 100%)',
     accentColor: '#D4763B',
+    image: '/images/prodotto-universale-2.jpg',
   },
   {
     id: 'univ-treatment',
@@ -52,6 +54,7 @@ export const products: Product[] = [
     benefits: ['Nutrizione profonda', 'Ripara le doppie punte', 'Effetto salone a casa', 'Ristrutturazione duratura'],
     gradient: 'linear-gradient(135deg, #A8864A 0%, #C9A96E 50%, #D4763B 100%)',
     accentColor: '#A8864A',
+    image: '/images/kit-universale.jpg',
   },
   {
     id: 'univ-elixir',
@@ -69,6 +72,7 @@ export const products: Product[] = [
     benefits: ['Lucentezza eccezionale', 'Anti-crespo naturale', 'Protezione solare', 'Leave-in quotidiano'],
     gradient: 'linear-gradient(135deg, #E8C99A 0%, #C9A96E 50%, #8B6B35 100%)',
     accentColor: '#C9A96E',
+    image: '/images/prodotto-universale.jpg',
   },
   {
     id: 'univ-infusion',
@@ -86,6 +90,7 @@ export const products: Product[] = [
     benefits: ['Rinforza i capelli fragili', 'Ridona vitalità', 'Formula ultra-leggera', 'Uso quotidiano'],
     gradient: 'linear-gradient(135deg, #C9A96E 0%, #FAF6F0 60%, #E8C99A 100%)',
     accentColor: '#C9A96E',
+    image: '/images/prodotto-universale-2.jpg',
   },
 
   // ─── LINEA RIGENERANTE ──────────────────────────────────────────────────────
@@ -105,6 +110,7 @@ export const products: Product[] = [
     benefits: ['Ricostruisce il cortex', 'Riduce la porosità', 'Rinforza la fibra', 'Prepara ai trattamenti'],
     gradient: 'linear-gradient(135deg, #1A5C4A 0%, #2D8B6B 50%, #4AAD8A 100%)',
     accentColor: '#2D8B6B',
+    image: '/images/prodotto-rigenerante.jpg',
   },
   {
     id: 'rig-conditioner',
@@ -122,6 +128,7 @@ export const products: Product[] = [
     benefits: ['Compatta la cuticola', 'Riduce la rottura', 'Elasticità rinforzata', 'Effetto liscio duraturo'],
     gradient: 'linear-gradient(135deg, #0B3D2E 0%, #1A5C4A 50%, #2D8B6B 100%)',
     accentColor: '#1A5C4A',
+    image: '/images/prodotto-rigenerante-2.jpg',
   },
   {
     id: 'rig-mask',
@@ -139,6 +146,7 @@ export const products: Product[] = [
     benefits: ['Riparazione profonda', 'Morbidezza setosa', 'Riduce l\'effetto crespo', 'Effetto professionale a casa'],
     gradient: 'linear-gradient(135deg, #2D8B6B 0%, #1A5C4A 50%, #4AAD8A 100%)',
     accentColor: '#2D8B6B',
+    image: '/images/kit-rigenerante.jpg',
   },
   {
     id: 'rig-treatment',
@@ -156,6 +164,7 @@ export const products: Product[] = [
     benefits: ['Ricostruzione molecolare', 'Riduce la porosità', 'Rinforza la resistenza', 'Kit Rigenerante completo'],
     gradient: 'linear-gradient(135deg, #4AAD8A 0%, #2D8B6B 40%, #0B3D2E 100%)',
     accentColor: '#4AAD8A',
+    image: '/images/prodotto-rigenerante.jpg',
   },
 
   // ─── LINEA IDRATANTE ────────────────────────────────────────────────────────
@@ -175,6 +184,7 @@ export const products: Product[] = [
     benefits: ['Idratazione molecolare', 'Definisce i ricci', 'Senza appesantire', 'Idratazione 24h'],
     gradient: 'linear-gradient(135deg, #D4763B 0%, #E8B89A 50%, #FAF6F0 100%)',
     accentColor: '#D4763B',
+    image: '/images/shampoo-idratante.jpg',
   },
   {
     id: 'idr-conditioner',
@@ -192,6 +202,7 @@ export const products: Product[] = [
     benefits: ['Idratazione profonda', 'Anti-crespo naturale', 'Definisce le onde', 'Tocco vellutato'],
     gradient: 'linear-gradient(135deg, #E8B89A 0%, #D4763B 40%, #C9A96E 100%)',
     accentColor: '#E8B89A',
+    image: '/images/conditioner-idratante.jpg',
   },
   {
     id: 'idr-mask',
@@ -209,6 +220,7 @@ export const products: Product[] = [
     benefits: ['Doppia azione idratante', 'SOS secchezza estrema', 'Effetto rigonfiamento', 'Elasticità rinforzata'],
     gradient: 'linear-gradient(135deg, #C9A96E 0%, #D4763B 50%, #8B4513 100%)',
     accentColor: '#D4763B',
+    image: '/images/kit-idratante.jpg',
   },
   {
     id: 'idr-serum',
@@ -226,6 +238,7 @@ export const products: Product[] = [
     benefits: ['Idratazione immediata', 'Illumina i capelli opachi', 'Stimola la crescita', 'Leave-in ultra-leggero'],
     gradient: 'linear-gradient(135deg, #FAF6F0 0%, #E8B89A 50%, #D4763B 100%)',
     accentColor: '#E8B89A',
+    image: '/images/latte-idratante.jpg',
   },
 
   // ─── POMPOSITY STYLING ──────────────────────────────────────────────────────
@@ -245,6 +258,7 @@ export const products: Product[] = [
     benefits: ['Aggiunge volume', 'Definisce la texture', 'Multifunzione umido/asciutto', 'Protegge durante il calore'],
     gradient: 'linear-gradient(135deg, #0B2545 0%, #1A3A6B 50%, #C9A96E 100%)',
     accentColor: '#0B2545',
+    image: '/images/nectar-pomposity.jpg',
   },
   {
     id: 'pom-plumage',
@@ -262,6 +276,7 @@ export const products: Product[] = [
     benefits: ['Nutre e ristruttura', 'Definisce ricci e onde', 'Combatte il crespo', 'Amplifica il colore naturale'],
     gradient: 'linear-gradient(135deg, #071830 0%, #0B2545 50%, #1A3A6B 100%)',
     accentColor: '#0B2545',
+    image: '/images/plumage-pomposity.jpg',
   },
 ]
 

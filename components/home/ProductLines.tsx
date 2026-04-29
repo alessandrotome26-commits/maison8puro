@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { lineInfo } from '@/lib/products'
 import { content } from '@/lib/content'
@@ -10,25 +11,29 @@ const c = content.it.productLines
 const LINES = [
   {
     key: 'universale' as const,
-    img: 'linear-gradient(160deg, #8B6B35 0%, #C9A96E 50%, #E8C99A 100%)',
+    img: '/images/linea-universale.jpg',
+    fallback: 'linear-gradient(160deg, #8B6B35 0%, #C9A96E 50%, #E8C99A 100%)',
     products: ['Shampoo Universale', 'Conditioner Universale', 'Treatment Universale', 'Elixir Universale', 'Infusion Universale'],
     count: 5,
   },
   {
     key: 'rigenerante' as const,
-    img: 'linear-gradient(160deg, #0B3D2E 0%, #2D8B6B 50%, #4AAD8A 100%)',
+    img: '/images/linea-rigenerante.jpg',
+    fallback: 'linear-gradient(160deg, #0B3D2E 0%, #2D8B6B 50%, #4AAD8A 100%)',
     products: ['Shampoo Rigenerante', 'Conditioner Rigenerante', 'Maschera Rigenerante', 'Treatment Rigenerante'],
     count: 4,
   },
   {
     key: 'idratante' as const,
-    img: 'linear-gradient(160deg, #8B4513 0%, #D4763B 50%, #E8B89A 100%)',
+    img: '/images/kit-idratante.jpg',
+    fallback: 'linear-gradient(160deg, #8B4513 0%, #D4763B 50%, #E8B89A 100%)',
     products: ['Shampoo Idratazione Profonda', 'Conditioner Idratante Intenso', 'Maschera Ultra-Idratante', 'Siero Idratante Luminoso'],
     count: 4,
   },
   {
     key: 'pomposity' as const,
-    img: 'linear-gradient(160deg, #071830 0%, #0B2545 50%, #C9A96E 100%)',
+    img: '/images/linea-pomposity.jpg',
+    fallback: 'linear-gradient(160deg, #071830 0%, #0B2545 50%, #C9A96E 100%)',
     products: ['Nectar Pomposity', 'Plumage Pomposity'],
     count: 2,
   },
@@ -112,37 +117,22 @@ export function ProductLines() {
                 onMouseMove={(e) => handleMouseMove(e, i)}
                 onMouseLeave={() => handleMouseLeave(i)}
               >
-                {/* Gradient top section */}
+                {/* Line image */}
                 <div
-                  className="relative"
+                  className="relative group-hover:[&>img]:scale-105"
                   style={{
                     height: '280px',
-                    background: line.img,
+                    background: line.fallback,
                     overflow: 'hidden',
                   }}
                 >
-                  {/* Strand overlay */}
-                  <svg
-                    className="absolute inset-0 w-full h-full pointer-events-none"
-                    viewBox="0 0 400 280"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M -20,140 C 80,80 180,200 280,130 C 380,60 420,180 480,120"
-                      stroke="rgba(250,246,240,0.15)"
-                      strokeWidth="1.5"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M 0,240 C 100,180 200,260 300,190 C 400,120 430,200 500,160"
-                      stroke="rgba(250,246,240,0.08)"
-                      strokeWidth="1"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <Image
+                    src={line.img}
+                    alt={`Linea ${lineInfo[line.key].label}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-700"
+                  />
 
                   {/* 8 symbol */}
                   <svg

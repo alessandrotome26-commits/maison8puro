@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Product } from '@/types'
 import { lineInfo } from '@/lib/products'
@@ -58,28 +59,21 @@ export function ProductCard({ product }: ProductCardProps) {
               : '0 2px 16px rgba(11,37,69,0.06)',
           }}
         >
-          {/* Product image / gradient */}
+          {/* Product image */}
           <div
             className="relative overflow-hidden"
             style={{ height: '260px', background: product.gradient }}
-            role="img"
             aria-label={`${product.name} — prodotto Maison8Puro`}
           >
-            {/* SVG strand overlay */}
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              viewBox="0 0 300 260"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M -20,130 C 60,80 140,180 220,120 C 300,60 330,160 390,110"
-                stroke="rgba(250,246,240,0.2)"
-                strokeWidth="1.2"
-                fill="none"
-                strokeLinecap="round"
+            {product.image && (
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            </svg>
+            )}
 
             {/* Line badge */}
             <div

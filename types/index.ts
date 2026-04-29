@@ -17,6 +17,7 @@ export interface Product {
   benefits: string[]
   gradient: string
   accentColor: string
+  image?: string
 }
 
 export interface Ingredient {

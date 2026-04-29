@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { content } from '@/lib/content'
 
@@ -264,223 +265,26 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Product bottles — right side ── */}
+      {/* ── Product photo — right side ── */}
       <div
-        className="absolute right-0 top-0 bottom-0 w-[45%] hidden xl:flex items-center justify-center pointer-events-none"
+        className="absolute right-0 top-0 bottom-0 w-[45%] hidden xl:block pointer-events-none"
         style={{ animation: 'fade-in 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 3s both' }}
         aria-hidden="true"
       >
-        <div className="relative" style={{ width: '340px', height: '500px' }}>
-          {/* Bottle A — Conditioner, left/back */}
+        <div className="relative w-full h-full">
+          <Image
+            src="/images/gruppo-amb.jpg"
+            alt="Prodotti Maison8Puro"
+            fill
+            priority
+            sizes="45vw"
+            className="object-cover object-center"
+          />
+          {/* dark gradient overlay to blend with hero background */}
           <div
+            className="absolute inset-0"
             style={{
-              position: 'absolute',
-              left: '10px',
-              bottom: '20px',
-              width: '100px',
-              height: '300px',
-              transform: 'rotate(-7deg)',
-              zIndex: 1,
-            }}
-          >
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                borderRadius: '40px 40px 18px 18px',
-                background: 'linear-gradient(160deg, rgba(201,169,110,0.12) 0%, rgba(11,37,69,0.7) 60%, rgba(201,169,110,0.06) 100%)',
-                border: '1px solid rgba(201,169,110,0.2)',
-                backdropFilter: 'blur(6px)',
-                boxShadow: '0 30px 80px rgba(7,24,48,0.5), inset 1px 0 0 rgba(255,255,255,0.06)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                paddingBottom: '24px',
-              }}
-            >
-              {/* Cap */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '-22px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '44px',
-                  height: '22px',
-                  borderRadius: '8px 8px 0 0',
-                  background: 'linear-gradient(180deg, rgba(201,169,110,0.25), rgba(11,37,69,0.8))',
-                  border: '1px solid rgba(201,169,110,0.15)',
-                  borderBottom: 'none',
-                }}
-              />
-              <div
-                style={{
-                  width: '1px',
-                  height: '60px',
-                  background: 'linear-gradient(to bottom, rgba(201,169,110,0.4), transparent)',
-                  marginBottom: '8px',
-                }}
-              />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.5rem', letterSpacing: '0.3em', color: 'rgba(201,169,110,0.5)', textTransform: 'uppercase', marginBottom: '4px' }}>
-                MAISON8PURO
-              </p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '0.85rem', fontWeight: 300, letterSpacing: '0.1em', color: 'rgba(250,246,240,0.65)' }}>
-                Conditioner
-              </p>
-            </div>
-          </div>
-
-          {/* Bottle B — Shampoo, center/front (tallest) */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              bottom: '20px',
-              width: '115px',
-              height: '380px',
-              zIndex: 3,
-            }}
-          >
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                borderRadius: '46px 46px 22px 22px',
-                background: 'linear-gradient(160deg, rgba(201,169,110,0.18) 0%, rgba(11,37,69,0.65) 50%, rgba(212,118,59,0.08) 100%)',
-                border: '1px solid rgba(201,169,110,0.3)',
-                backdropFilter: 'blur(8px)',
-                boxShadow: '0 40px 100px rgba(7,24,48,0.6), 0 0 60px rgba(201,169,110,0.08), inset 1px 0 0 rgba(255,255,255,0.08)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                paddingBottom: '28px',
-              }}
-            >
-              {/* Cap */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '-28px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '52px',
-                  height: '28px',
-                  borderRadius: '10px 10px 0 0',
-                  background: 'linear-gradient(180deg, rgba(201,169,110,0.35), rgba(11,37,69,0.9))',
-                  border: '1px solid rgba(201,169,110,0.2)',
-                  borderBottom: 'none',
-                }}
-              />
-              {/* Label area */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  textAlign: 'center',
-                  width: '80%',
-                }}
-              >
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.42rem', letterSpacing: '0.35em', color: 'rgba(201,169,110,0.55)', textTransform: 'uppercase', marginBottom: '6px' }}>
-                  MAISON
-                </p>
-                <div style={{ width: '30px', height: '1px', background: 'rgba(201,169,110,0.4)', margin: '0 auto 6px' }} />
-                <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '1.4rem', fontWeight: 300, letterSpacing: '0.08em', color: 'rgba(250,246,240,0.85)' }}>
-                  8PURO
-                </p>
-              </div>
-              <div
-                style={{
-                  width: '1px',
-                  height: '50px',
-                  background: 'linear-gradient(to bottom, rgba(201,169,110,0.45), transparent)',
-                  marginBottom: '8px',
-                }}
-              />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.5rem', letterSpacing: '0.3em', color: 'rgba(201,169,110,0.55)', textTransform: 'uppercase', marginBottom: '4px' }}>
-                MAISON8PURO
-              </p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '0.95rem', fontWeight: 300, letterSpacing: '0.1em', color: 'rgba(250,246,240,0.8)' }}>
-                Shampoo
-              </p>
-            </div>
-          </div>
-
-          {/* Bottle C — Maschera, right/back (jar-shaped) */}
-          <div
-            style={{
-              position: 'absolute',
-              right: '10px',
-              bottom: '20px',
-              width: '110px',
-              height: '230px',
-              transform: 'rotate(5deg)',
-              zIndex: 2,
-            }}
-          >
-            <div
-              style={{
-                width: '100%',
-                height: '100%',
-                borderRadius: '28px 28px 14px 14px',
-                background: 'linear-gradient(160deg, rgba(201,169,110,0.1) 0%, rgba(11,37,69,0.75) 60%, rgba(45,139,107,0.06) 100%)',
-                border: '1px solid rgba(201,169,110,0.18)',
-                backdropFilter: 'blur(6px)',
-                boxShadow: '0 25px 70px rgba(7,24,48,0.45), inset 1px 0 0 rgba(255,255,255,0.05)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'flex-end',
-                paddingBottom: '20px',
-              }}
-            >
-              {/* Lid */}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '-16px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '80px',
-                  height: '16px',
-                  borderRadius: '6px 6px 0 0',
-                  background: 'linear-gradient(180deg, rgba(201,169,110,0.2), rgba(11,37,69,0.85))',
-                  border: '1px solid rgba(201,169,110,0.12)',
-                  borderBottom: 'none',
-                }}
-              />
-              <div
-                style={{
-                  width: '1px',
-                  height: '40px',
-                  background: 'linear-gradient(to bottom, rgba(201,169,110,0.35), transparent)',
-                  marginBottom: '6px',
-                }}
-              />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.48rem', letterSpacing: '0.28em', color: 'rgba(201,169,110,0.45)', textTransform: 'uppercase', marginBottom: '4px' }}>
-                MAISON8PURO
-              </p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '0.85rem', fontWeight: 300, letterSpacing: '0.08em', color: 'rgba(250,246,240,0.6)' }}>
-                Maschera
-              </p>
-            </div>
-          </div>
-
-          {/* Glow beneath bottles */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '-20px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '280px',
-              height: '50px',
-              background: 'radial-gradient(ellipse, rgba(201,169,110,0.2) 0%, transparent 70%)',
-              filter: 'blur(12px)',
+              background: 'linear-gradient(to right, #040E1C 0%, transparent 30%, transparent 70%, #040E1C 100%), linear-gradient(to bottom, rgba(4,14,28,0.3) 0%, transparent 20%, transparent 80%, rgba(4,14,28,0.5) 100%)',
             }}
           />
         </div>
