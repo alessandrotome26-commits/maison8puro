@@ -168,67 +168,6 @@
   to   { transform: translateX(-100%); }
 }
 
-/* ─── CSS SCROLL-DRIVEN ANIMATIONS (2026) ────────────────────────────────── */
-
-@supports (animation-timeline: scroll()) {
-  .scroll-reveal {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 28%;
-  }
-  .scroll-reveal-delay-1 {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 5% entry 32%;
-  }
-  .scroll-reveal-delay-2 {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 10% entry 38%;
-  }
-  .scroll-reveal-left {
-    animation: fade-left linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-  .scroll-reveal-right {
-    animation: fade-right linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
-  }
-  .scroll-reveal-scale {
-    animation: scale-up linear both;
-    animation-timeline: view();
-    animation-range: entry 5% entry 38%;
-  }
-}
-
-/* Fallback for browsers without scroll-driven animations */
-@supports not (animation-timeline: scroll()) {
-  .scroll-reveal,
-  .scroll-reveal-delay-1,
-  .scroll-reveal-delay-2,
-  .scroll-reveal-left,
-  .scroll-reveal-right,
-  .scroll-reveal-scale {
-    opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
-  }
-  .scroll-reveal-left { transform: translateX(-60px); }
-  .scroll-reveal-right { transform: translateX(60px); }
-  .scroll-reveal-scale { transform: scale(0.88); }
-
-  .scroll-reveal.in-view,
-  .scroll-reveal-delay-1.in-view,
-  .scroll-reveal-delay-2.in-view,
-  .scroll-reveal-left.in-view,
-  .scroll-reveal-right.in-view,
-  .scroll-reveal-scale.in-view {
-    opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
-  }
-}
 
 /* ─── MARQUEE ───────────────────────────────────────────────────────────── */
 
