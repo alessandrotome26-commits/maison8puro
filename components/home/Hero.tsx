@@ -33,30 +33,6 @@ function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?
 
 /* ─── SVG motifs from the actual bottles ────────────────────────────────────── */
 
-/** Sagoma bottiglia pump — fedele al flacone reale */
-function BottleSilhouette({ width = 60, opacity = 0.045 }: { width?: number; opacity?: number }) {
-  const h = width * 2.2
-  return (
-    <svg width={width} height={h} viewBox="0 0 52 115" fill="none" aria-hidden="true">
-      {/* Pump nozzle orizzontale */}
-      <rect x="26" y="5" width="22" height="6" rx="3" stroke="#C9A96E" strokeWidth="0.8" opacity={opacity * 20}/>
-      {/* Pump head */}
-      <rect x="17" y="2" width="18" height="18" rx="3.5" stroke="#C9A96E" strokeWidth="0.8" opacity={opacity * 20}/>
-      {/* Neck */}
-      <rect x="20" y="20" width="12" height="9" rx="2" stroke="#C9A96E" strokeWidth="0.7" opacity={opacity * 18}/>
-      {/* Body */}
-      <rect x="8" y="29" width="36" height="82" rx="8" stroke="#C9A96E" strokeWidth="0.9" opacity={opacity * 20}/>
-      {/* Etichetta sottile */}
-      <rect x="12" y="50" width="28" height="40" rx="2" stroke="#C9A96E" strokeWidth="0.4" opacity={opacity * 12}/>
-      {/* 8 sull'etichetta */}
-      <text x="26" y="75" textAnchor="middle" fill="#C9A96E"
-        fontSize="16" fontFamily="'Cormorant Garamond',Georgia,serif"
-        opacity={opacity * 14} fontWeight="300">8</text>
-      {/* Linea label */}
-      <line x1="15" y1="86" x2="37" y2="86" stroke="#C9A96E" strokeWidth="0.4" opacity={opacity * 10}/>
-    </svg>
-  )
-}
 
 /** Chandelier / gioiello art-déco — leitmotiv sulle bottiglie Rigenerante */
 function ChandelierMotif({ size = 280, opacity = 0.055 }: { size?: number; opacity?: number }) {
@@ -136,66 +112,133 @@ function ChandelierMotif({ size = 280, opacity = 0.055 }: { size?: number; opaci
   )
 }
 
-/** Farfalla — illustrazione linea Pomposity Nectar */
-function ButterflyMotif({ size = 160, opacity = 0.04 }: { size?: number; opacity?: number }) {
+/** Farfalla — fedele all'illustrazione ink su Nectar Pomposity (swallowtail/papilio) */
+function ButterflyMotif({ size = 160, opacity = 0.05 }: { size?: number; opacity?: number }) {
   return (
-    <svg width={size} height={size * 0.75} viewBox="0 0 160 120" fill="none" aria-hidden="true">
-      <g stroke="#C9A96E" strokeWidth="0.7" strokeLinecap="round" opacity={opacity}>
-        {/* Ali superiori */}
-        <path d="M 80,60 C 60,40 20,15 10,35 C 0,55 30,72 80,60"/>
-        <path d="M 80,60 C 100,40 140,15 150,35 C 160,55 130,72 80,60"/>
-        {/* Ali inferiori */}
-        <path d="M 80,63 C 55,70 15,90 20,105 C 28,120 60,108 80,63"/>
-        <path d="M 80,63 C 105,70 145,90 140,105 C 132,120 100,108 80,63"/>
-        {/* Pattern ali sx superiore */}
-        <path d="M 25,40 C 35,38 50,42 60,55" strokeWidth="0.4"/>
-        <path d="M 18,50 C 32,50 48,52 62,58" strokeWidth="0.4"/>
-        <circle cx="35" cy="42" r="4" strokeWidth="0.5"/>
-        <circle cx="22" cy="52" r="2.5" strokeWidth="0.4"/>
-        {/* Pattern ali dx superiore */}
-        <path d="M 135,40 C 125,38 110,42 100,55" strokeWidth="0.4"/>
-        <path d="M 142,50 C 128,50 112,52 98,58" strokeWidth="0.4"/>
-        <circle cx="125" cy="42" r="4" strokeWidth="0.5"/>
-        <circle cx="138" cy="52" r="2.5" strokeWidth="0.4"/>
+    <svg width={size} height={size * 0.82} viewBox="0 0 200 164" fill="none" aria-hidden="true">
+      <g stroke="#C9A96E" strokeLinecap="round" strokeLinejoin="round" opacity={opacity}>
+        {/* Ala superiore sinistra — forma larga e arrotondata */}
+        <path d="M 100,82 C 88,65 65,40 40,22 C 18,6 4,12 2,30 C 0,50 18,72 52,82 C 70,88 88,84 100,82"
+          strokeWidth="1.0" fill="none"/>
+        {/* Ala superiore destra */}
+        <path d="M 100,82 C 112,65 135,40 160,22 C 182,6 196,12 198,30 C 200,50 182,72 148,82 C 130,88 112,84 100,82"
+          strokeWidth="1.0" fill="none"/>
+        {/* Ala inferiore sinistra — con coda swallowtail */}
+        <path d="M 100,86 C 80,96 45,108 28,120 C 14,130 16,142 28,144 C 44,146 60,132 72,118 C 84,104 95,90 100,86"
+          strokeWidth="1.0" fill="none"/>
+        {/* Ala inferiore destra */}
+        <path d="M 100,86 C 120,96 155,108 172,120 C 186,130 184,142 172,144 C 156,146 140,132 128,118 C 116,104 105,90 100,86"
+          strokeWidth="1.0" fill="none"/>
+        {/* Coda sinistra */}
+        <path d="M 44,138 L 36,158 L 46,152" strokeWidth="0.7"/>
+        {/* Coda destra */}
+        <path d="M 156,138 L 164,158 L 154,152" strokeWidth="0.7"/>
+
+        {/* Venature ala sup sx */}
+        <path d="M 100,82 C 85,70 60,50 38,34"  strokeWidth="0.45"/>
+        <path d="M 100,82 C 80,75 55,65 30,60"  strokeWidth="0.4"/>
+        <path d="M 100,82 C 82,78 60,76 38,78"  strokeWidth="0.35"/>
+        {/* Venature ala sup dx */}
+        <path d="M 100,82 C 115,70 140,50 162,34"  strokeWidth="0.45"/>
+        <path d="M 100,82 C 120,75 145,65 170,60"  strokeWidth="0.4"/>
+        <path d="M 100,82 C 118,78 140,76 162,78"  strokeWidth="0.35"/>
+        {/* Venature ala inf sx */}
+        <path d="M 100,86 C 85,100 62,114 42,124" strokeWidth="0.4"/>
+        <path d="M 100,86 C 88,102 70,116 52,128" strokeWidth="0.35"/>
+        {/* Venature ala inf dx */}
+        <path d="M 100,86 C 115,100 138,114 158,124" strokeWidth="0.4"/>
+        <path d="M 100,86 C 112,102 130,116 148,128" strokeWidth="0.35"/>
+
+        {/* Ocelli — cerchi decorativi sulle ali (caratteristica swallowtail) */}
+        <circle cx="38" cy="46" r="7"   strokeWidth="0.7"/>
+        <circle cx="38" cy="46" r="3.5" strokeWidth="0.5"/>
+        <circle cx="162" cy="46" r="7"   strokeWidth="0.7"/>
+        <circle cx="162" cy="46" r="3.5" strokeWidth="0.5"/>
+        <circle cx="52"  cy="122" r="5"  strokeWidth="0.6"/>
+        <circle cx="148" cy="122" r="5"  strokeWidth="0.6"/>
+
+        {/* Macchie decorative */}
+        <circle cx="22" cy="62"  r="2.5" fill="#C9A96E" strokeWidth="0"/>
+        <circle cx="178" cy="62" r="2.5" fill="#C9A96E" strokeWidth="0"/>
+        <circle cx="30"  cy="76" r="1.8" fill="#C9A96E" strokeWidth="0"/>
+        <circle cx="170" cy="76" r="1.8" fill="#C9A96E" strokeWidth="0"/>
+
         {/* Corpo */}
-        <ellipse cx="80" cy="60" rx="3" ry="20" strokeWidth="0.8"/>
-        {/* Antenne */}
-        <path d="M 79,41 C 72,30 68,22 70,16" strokeWidth="0.5"/>
-        <path d="M 81,41 C 88,30 92,22 90,16" strokeWidth="0.5"/>
-        <circle cx="70" cy="16" r="2" strokeWidth="0.5"/>
-        <circle cx="90" cy="16" r="2" strokeWidth="0.5"/>
+        <ellipse cx="100" cy="82" rx="3.5" ry="24" strokeWidth="0.9"/>
+        {/* Segmenti corpo */}
+        <line x1="97" y1="72" x2="103" y2="72" strokeWidth="0.4"/>
+        <line x1="97" y1="80" x2="103" y2="80" strokeWidth="0.4"/>
+        <line x1="97" y1="88" x2="103" y2="88" strokeWidth="0.4"/>
+        <line x1="97" y1="96" x2="103" y2="96" strokeWidth="0.4"/>
+
+        {/* Antenne — curve eleganti con pallina */}
+        <path d="M 98,59 C 92,46 84,36 78,28" strokeWidth="0.6"/>
+        <path d="M 102,59 C 108,46 116,36 122,28" strokeWidth="0.6"/>
+        <circle cx="76"  cy="26" r="2.5" strokeWidth="0.6"/>
+        <circle cx="124" cy="26" r="2.5" strokeWidth="0.6"/>
       </g>
     </svg>
   )
 }
 
-/** Airone — illustrazione linea Pomposity Plumage */
-function HeronMotif({ size = 140, opacity = 0.04 }: { size?: number; opacity?: number }) {
+/** Airone cenerino — fedele all'illustrazione ink su Plumage Pomposity */
+function HeronMotif({ size = 140, opacity = 0.05 }: { size?: number; opacity?: number }) {
   return (
-    <svg width={size} height={size * 1.3} viewBox="0 0 100 130" fill="none" aria-hidden="true">
-      <g stroke="#C9A96E" strokeWidth="0.75" strokeLinecap="round" opacity={opacity}>
-        {/* Testa e collo */}
-        <ellipse cx="52" cy="18" rx="9" ry="10" strokeWidth="0.8"/>
-        {/* Becco */}
-        <path d="M 58,14 L 78,12 L 60,17"/>
-        {/* Ciuffo testa */}
-        <path d="M 48,10 C 44,4 40,1 38,3" strokeWidth="0.5"/>
-        {/* Collo curvo elegante */}
-        <path d="M 52,28 C 50,42 46,55 48,68"/>
-        {/* Corpo */}
-        <ellipse cx="55" cy="80" rx="20" ry="28" strokeWidth="0.8"/>
-        {/* Ali piegate */}
-        <path d="M 38,72 C 25,68 15,78 20,92 C 25,105 42,100 55,95" strokeWidth="0.6"/>
-        <path d="M 72,72 C 85,68 95,78 90,92 C 85,105 68,100 55,95" strokeWidth="0.6"/>
-        {/* Piumaggio dettaglio */}
-        <path d="M 42,78 C 38,85 36,95 40,104"   strokeWidth="0.4"/>
-        <path d="M 68,78 C 72,85 74,95 70,104"   strokeWidth="0.4"/>
-        <path d="M 50,88 C 48,96 50,106 55,112"  strokeWidth="0.4"/>
-        {/* Zampe */}
-        <path d="M 50,108 L 48,128 M 48,128 L 42,130 M 48,128 L 52,130 M 48,128 L 50,132" strokeWidth="0.6"/>
-        <path d="M 60,108 L 62,128 M 62,128 L 56,130 M 62,128 L 66,130 M 62,128 L 64,132" strokeWidth="0.6"/>
+    <svg width={size} height={size * 1.4} viewBox="0 0 100 140" fill="none" aria-hidden="true">
+      <g stroke="#C9A96E" strokeLinecap="round" strokeLinejoin="round" opacity={opacity}>
+        {/* Testa ovale */}
+        <ellipse cx="54" cy="14" rx="8" ry="9" strokeWidth="0.9"/>
+        {/* Becco lungo e appuntito */}
+        <path d="M 60,11 L 84,9 L 62,16" strokeWidth="0.85" fill="none"/>
+        {/* Ciuffo occipitale (caratteristica airone cenerino) */}
+        <path d="M 48,10 C 42,5 36,2 32,4"  strokeWidth="0.6"/>
+        <path d="M 47,13 C 40,9 34,8 30,10"  strokeWidth="0.5"/>
         {/* Occhio */}
-        <circle cx="55" cy="15" r="2" fill="#C9A96E" opacity={opacity * 15}/>
+        <circle cx="56" cy="12" r="2"   fill="#C9A96E" strokeWidth="0"/>
+        <circle cx="56" cy="12" r="3.2" strokeWidth="0.5"/>
+
+        {/* Collo lungo e curvo — postura caratteristica airone */}
+        <path d="M 52,23 C 50,34 46,48 44,58 C 42,66 44,72 48,76"
+          strokeWidth="0.85"/>
+        {/* Lato destro collo */}
+        <path d="M 58,23 C 57,34 54,48 52,58 C 50,66 52,72 56,76"
+          strokeWidth="0.7"/>
+
+        {/* Corpo ovale robusto */}
+        <ellipse cx="60" cy="90" rx="22" ry="26" strokeWidth="0.9"/>
+
+        {/* Ala ripiegata visibile — linea lunga sulla schiena */}
+        <path d="M 46,76 C 38,78 30,84 28,92 C 26,102 32,112 46,114"
+          strokeWidth="0.75"/>
+        <path d="M 74,76 C 82,78 90,84 92,92 C 94,102 88,112 74,114"
+          strokeWidth="0.75"/>
+
+        {/* Piumaggio del petto — linee verticali caratteristiche */}
+        <path d="M 52,76 L 50,98" strokeWidth="0.4"/>
+        <path d="M 56,74 L 54,98" strokeWidth="0.4"/>
+        <path d="M 60,74 L 58,98" strokeWidth="0.4"/>
+        <path d="M 64,74 L 62,98" strokeWidth="0.4"/>
+        <path d="M 68,76 L 66,98" strokeWidth="0.4"/>
+
+        {/* Piumaggio ali */}
+        <path d="M 40,84 C 36,90 34,98 36,106" strokeWidth="0.4"/>
+        <path d="M 44,82 C 40,88 38,98 40,108" strokeWidth="0.4"/>
+        <path d="M 80,84 C 84,90 86,98 84,106"  strokeWidth="0.4"/>
+        <path d="M 76,82 C 80,88 82,98 80,108"  strokeWidth="0.4"/>
+
+        {/* Piume decorative lunghe (lanceolate) sul petto */}
+        <path d="M 56,98 C 52,108 50,118 52,126" strokeWidth="0.5"/>
+        <path d="M 60,98 C 58,110 58,120 60,128" strokeWidth="0.5"/>
+        <path d="M 64,98 C 66,108 68,118 66,126" strokeWidth="0.5"/>
+
+        {/* Zampa sinistra */}
+        <path d="M 52,114 L 50,132" strokeWidth="0.75"/>
+        <path d="M 50,132 L 44,136 M 50,132 L 50,138 M 50,132 L 56,136"
+          strokeWidth="0.65"/>
+        {/* Zampa destra */}
+        <path d="M 68,114 L 70,132" strokeWidth="0.75"/>
+        <path d="M 70,132 L 64,136 M 70,132 L 70,138 M 70,132 L 76,136"
+          strokeWidth="0.65"/>
       </g>
     </svg>
   )
@@ -263,33 +306,6 @@ export function Hero() {
       >
         <ChandelierMotif size={340} opacity={0.048} />
       </motion.div>
-
-      {/* Bottiglia sx — grande, sfumata */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', left: '3%', bottom: '8%',
-        pointerEvents: 'none',
-        animation: 'fade-in 1.5s ease 1.2s both',
-      }}>
-        <BottleSilhouette width={52} opacity={0.038} />
-      </div>
-
-      {/* Bottiglia dx grande */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', right: '14%', top: '12%',
-        pointerEvents: 'none',
-        animation: 'fade-in 1.5s ease 1.4s both',
-      }}>
-        <BottleSilhouette width={68} opacity={0.042} />
-      </div>
-
-      {/* Bottiglia dx piccola */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', right: '6%', bottom: '15%',
-        pointerEvents: 'none',
-        animation: 'fade-in 1.5s ease 1.6s both',
-      }}>
-        <BottleSilhouette width={38} opacity={0.032} />
-      </div>
 
       {/* Farfalla Pomposity — angolo in basso a dx */}
       <div aria-hidden="true" style={{
