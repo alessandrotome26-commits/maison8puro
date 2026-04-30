@@ -304,25 +304,25 @@ export function Hero() {
           animation: 'fade-in 2s ease 1s both',
         }}
       >
-        <ChandelierMotif size={340} opacity={0.048} />
+        <ChandelierMotif size={380} opacity={0.18} />
       </motion.div>
 
-      {/* Farfalla Pomposity — angolo in basso a dx */}
+      {/* Farfalla Pomposity — basso dx */}
       <div aria-hidden="true" style={{
-        position: 'absolute', right: '2%', bottom: '6%',
+        position: 'absolute', right: '3%', bottom: '8%',
         pointerEvents: 'none',
         animation: 'fade-in 2s ease 1.8s both',
       }}>
-        <ButterflyMotif size={140} opacity={0.05} />
+        <ButterflyMotif size={180} opacity={0.18} />
       </div>
 
-      {/* Airone Pomposity — angolo in alto a sx */}
+      {/* Airone Pomposity — alto sx */}
       <div aria-hidden="true" style={{
-        position: 'absolute', left: '7%', top: '8%',
+        position: 'absolute', left: '6%', top: '10%',
         pointerEvents: 'none',
         animation: 'fade-in 2s ease 2.0s both',
       }}>
-        <HeronMotif size={110} opacity={0.046} />
+        <HeronMotif size={130} opacity={0.18} />
       </div>
 
       {/* ── Linee verticali decorative ── */}
