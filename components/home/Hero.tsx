@@ -1,307 +1,295 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { content } from '@/lib/content'
-import { heroContainer, heroItem } from '@/lib/animations'
+import { motion, useScroll, useTransform } from 'framer-motion'
 
-const c = content.it.hero
+const EASE: [number,number,number,number] = [0.16, 1, 0.3, 1]
+
+const LINES = ['Linea Universale', 'Linea Rigenerante', 'Linea Idratante', 'Linea Pomposity']
 
 const MARQUEE = [
   'Shampoo Purificante', 'Conditioner Nutriente', 'Maschera Rigenerante',
   'Olio Illuminante', 'Siero Anti-Crespo', 'Treatment Keratinico',
   'Nectar Pomposity', 'Plumage Pomposity', 'Infusion Universale',
+  'Shampoo Purificante', 'Conditioner Nutriente', 'Maschera Rigenerante',
+  'Olio Illuminante', 'Siero Anti-Crespo', 'Treatment Keratinico',
+  'Nectar Pomposity', 'Plumage Pomposity', 'Infusion Universale',
 ]
 
-interface Strand {
-  x: number
-  cp1x: number; cp1y: number
-  cp2x: number; cp2y: number
-  ex: number
-  phase: number; speed: number; amp: number
-  opacity: number; width: number; isGold: boolean
-  vx1: number; vy1: number; vx2: number; vy2: number
-}
-
-function initHairCanvas(canvas: HTMLCanvasElement): () => void {
-  const ctx = canvas.getContext('2d')!
-  let W = 0, H = 0
-  const mouse = { x: -9999, y: -9999 }
-  let strands: Strand[] = []
-  let t = 0, animId = 0
-
-  function resize() {
-    W = canvas.width = canvas.offsetWidth
-    H = canvas.height = canvas.offsetHeight
-    buildStrands()
-  }
-
-  function buildStrands() {
-    strands = []
-    const count = Math.min(Math.floor(W / 18), 80)
-    for (let i = 0; i < count; i++) {
-      const x = (i / count) * W + (Math.random() - 0.5) * 22
-      strands.push({
-        x,
-        cp1x: x, cp1y: H * 0.28,
-        cp2x: x, cp2y: H * 0.62,
-        ex: x,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.00035 + Math.random() * 0.00035,
-        amp: 18 + Math.random() * 42,
-        opacity: 0.035 + Math.random() * 0.085,
-        width: 0.4 + Math.random() * 1.1,
-        isGold: Math.random() > 0.68,
-        vx1: 0, vy1: 0, vx2: 0, vy2: 0,
-      })
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H)
-    t++
-
-    for (const s of strands) {
-      const sway  = Math.sin(t * s.speed + s.phase) * s.amp
-      const sway2 = Math.sin(t * s.speed * 1.45 + s.phase + 1.3) * s.amp * 0.45
-
-      let tx1 = s.x + sway  * 0.55, ty1 = H * 0.28
-      let tx2 = s.x + sway2 * 0.72, ty2 = H * 0.63
-      const tex = s.x + sway * 0.38
-
-      const R = 140, F = 70
-      for (const [mx, my, fac] of [[tx1, ty1, 1], [tx2, ty2, 0.65]] as [number,number,number][]) {
-        const dx = mx - mouse.x, dy = my - mouse.y
-        const d  = Math.hypot(dx, dy)
-        if (d < R && d > 0) {
-          const push = (1 - d / R) * F * fac
-          if (mx === tx1) { tx1 += (dx / d) * push; ty1 += (dy / d) * push * 0.25 }
-          else            { tx2 += (dx / d) * push; ty2 += (dy / d) * push * 0.25 }
-        }
-      }
-
-      const SP = 0.11, DMP = 0.74
-      s.vx1 = (s.vx1 + (tx1 - s.cp1x) * SP) * DMP
-      s.vy1 = (s.vy1 + (ty1 - s.cp1y) * SP) * DMP
-      s.vx2 = (s.vx2 + (tx2 - s.cp2x) * SP) * DMP
-      s.vy2 = (s.vy2 + (ty2 - s.cp2y) * SP) * DMP
-      s.cp1x += s.vx1; s.cp1y += s.vy1
-      s.cp2x += s.vx2; s.cp2y += s.vy2
-      s.ex = tex
-
-      ctx.beginPath()
-      ctx.moveTo(s.x, 0)
-      ctx.bezierCurveTo(s.cp1x, s.cp1y, s.cp2x, s.cp2y, s.ex, H)
-      ctx.strokeStyle = s.isGold ? '#C9A96E' : '#0B2545'
-      ctx.globalAlpha  = s.opacity
-      ctx.lineWidth    = s.width
-      ctx.lineCap      = 'round'
-      ctx.stroke()
-    }
-    ctx.globalAlpha = 1
-    animId = requestAnimationFrame(draw)
-  }
-
-  const onMouse = (e: MouseEvent) => {
-    const r = canvas.getBoundingClientRect()
-    mouse.x = e.clientX - r.left
-    mouse.y = e.clientY - r.top
-  }
-  const onLeave = () => { mouse.x = -9999; mouse.y = -9999 }
-
-  window.addEventListener('mousemove', onMouse)
-  canvas.addEventListener('mouseleave', onLeave)
-  window.addEventListener('resize', resize)
-  resize()
-  draw()
-
-  return () => {
-    cancelAnimationFrame(animId)
-    window.removeEventListener('mousemove', onMouse)
-    canvas.removeEventListener('mouseleave', onLeave)
-    window.removeEventListener('resize', resize)
-  }
-}
-
-function useMagnetic(ref: React.RefObject<HTMLElement | null>, strength = 0.35) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const onMove = (e: MouseEvent) => {
-      const r = el.getBoundingClientRect()
-      const dx = e.clientX - (r.left + r.width  / 2)
-      const dy = e.clientY - (r.top  + r.height / 2)
-      const dist = Math.hypot(dx, dy)
-      if (dist < 120) {
-        el.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`
-      } else {
-        el.style.transform = ''
-      }
-    }
-    const onLeave = () => { el.style.transform = '' }
-    el.addEventListener('mousemove', onMove)
-    el.addEventListener('mouseleave', onLeave)
-    return () => {
-      el.removeEventListener('mousemove', onMove)
-      el.removeEventListener('mouseleave', onLeave)
-    }
-  }, [strength])
+function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  return (
+    <div style={{ overflow: 'hidden', display: 'block' }}>
+      <motion.div
+        initial={{ y: '105%' }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.9, ease: EASE, delay }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  )
 }
 
 export function Hero() {
-  const canvasRef  = useRef<HTMLCanvasElement>(null)
-  const btn1Ref    = useRef<HTMLAnchorElement>(null)
-  const btn2Ref    = useRef<HTMLAnchorElement>(null)
-
-  useMagnetic(btn1Ref, 0.32)
-  useMagnetic(btn2Ref, 0.28)
-
-  useEffect(() => {
-    if (canvasRef.current) return initHairCanvas(canvasRef.current)
-  }, [])
-
-  const marqueeItems = [...MARQUEE, ...MARQUEE]
+  const sectionRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const bg8Y      = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
+  const contentY  = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
 
   return (
     <section
+      ref={sectionRef}
       style={{
         position: 'relative',
         width: '100%',
         minHeight: '100dvh',
         overflow: 'hidden',
+        background: 'linear-gradient(160deg, #0B2545 0%, #071830 100%)',
         display: 'flex',
-        alignItems: 'center',
-        background: 'linear-gradient(160deg, #FAFAF8 0%, #F5EEE6 55%, #FAF6F2 100%)',
+        flexDirection: 'column',
       }}
     >
-      {/* Canvas hair */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-      />
-
-      {/* Gold orb */}
-      <div aria-hidden="true" style={{ position: 'absolute', top: '-8%', right: '-6%', width: '560px', height: '560px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(201,169,110,0.09) 0%, transparent 65%)', filter: 'blur(50px)', animation: 'blob-float-1 22s ease-in-out infinite', willChange: 'transform' }} />
-      {/* Navy orb */}
-      <div aria-hidden="true" style={{ position: 'absolute', bottom: '5%', left: '-8%', width: '420px', height: '420px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(11,37,69,0.05) 0%, transparent 65%)', filter: 'blur(60px)', animation: 'blob-float-2 28s ease-in-out infinite', willChange: 'transform' }} />
-
-      {/* Decorative 8 */}
-      <div aria-hidden="true" style={{ position: 'absolute', right: '-50px', top: '50%', transform: 'translateY(-50%)', fontFamily: "'Cormorant Garamond', serif", fontSize: 'min(58vw, 680px)', fontWeight: 300, lineHeight: 1, color: 'rgba(11,37,69,0.038)', pointerEvents: 'none', userSelect: 'none', animation: 'fade-in 2s ease 1s both' }}>
-        8
-      </div>
-
-      {/* Vertical gold line */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: '5%', top: '20%', bottom: '20%', width: '1px', background: 'linear-gradient(to bottom, transparent 0%, rgba(201,169,110,0.3) 30%, rgba(201,169,110,0.3) 70%, transparent 100%)', animation: 'fade-in 1.2s ease 1.5s both' }} />
-
-      {/* Main content — Framer Motion orchestrated */}
+      {/* Giant 8 — parallax background */}
       <motion.div
-        variants={heroContainer}
-        initial="hidden"
-        animate="visible"
+        aria-hidden="true"
         style={{
-          position: 'relative', zIndex: 10,
-          width: '100%', maxWidth: '1440px',
-          margin: '0 auto',
-          padding: 'clamp(120px, 15vw, 160px) clamp(32px, 8%, 96px) clamp(80px, 10vw, 120px)',
+          position: 'absolute',
+          right: '-60px',
+          top: '50%',
+          y: bg8Y,
+          translateY: '-50%',
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: 'min(68vw, 820px)',
+          fontWeight: 300,
+          lineHeight: 1,
+          color: 'rgba(201,169,110,0.042)',
+          pointerEvents: 'none',
+          userSelect: 'none',
         }}
       >
-        {/* Eyebrow */}
-        <motion.div variants={heroItem} style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
-          <div style={{ width: '20px', height: '1px', background: '#C9A96E', opacity: 0.9 }} />
-          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.6rem', fontWeight: 500, letterSpacing: '0.32em', color: '#C9A96E', textTransform: 'uppercase' }}>
-            {c.badge}
+        8
+      </motion.div>
+
+      {/* Ambient glow top-right */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', top: '-8%', right: '-5%',
+        width: '520px', height: '520px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 65%)',
+        filter: 'blur(60px)',
+        animation: 'blob-float-1 22s ease-in-out infinite',
+      }} />
+      {/* Ambient glow bottom-left */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', bottom: '5%', left: '-6%',
+        width: '380px', height: '380px', borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(11,37,69,0.4) 0%, transparent 65%)',
+        filter: 'blur(50px)',
+        animation: 'blob-float-2 28s ease-in-out infinite',
+      }} />
+
+      {/* Vertical decorative lines */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '5%', top: 0, bottom: 0, display: 'flex', gap: '16px', pointerEvents: 'none' }}>
+        {[0, 1].map(i => (
+          <motion.div
+            key={i}
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={{ scaleY: 1, opacity: 1 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.2 + i * 0.15 }}
+            style={{
+              width: '1px', height: '100%',
+              background: 'linear-gradient(to bottom, transparent 0%, rgba(201,169,110,0.16) 25%, rgba(201,169,110,0.16) 75%, transparent 100%)',
+              transformOrigin: 'top',
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Product lines — right side */}
+      <div style={{
+        position: 'absolute', right: 'clamp(24px, 5%, 64px)', top: '50%', transform: 'translateY(-50%)',
+        display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px',
+        zIndex: 2,
+      }}>
+        {LINES.map((line, i) => (
+          <motion.p
+            key={line}
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 1.4 + i * 0.1 }}
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontSize: '0.55rem', letterSpacing: '0.22em', textTransform: 'uppercase',
+              color: 'rgba(201,169,110,0.28)',
+              display: 'flex', alignItems: 'center', gap: '10px',
+            }}
+          >
+            <span style={{ width: '18px', height: '1px', background: 'rgba(201,169,110,0.18)', flexShrink: 0 }} />
+            {line}
+          </motion.p>
+        ))}
+      </div>
+
+      {/* Main content — anchored to bottom */}
+      <motion.div
+        style={{
+          position: 'relative', zIndex: 10,
+          flex: 1,
+          display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
+          padding: 'clamp(100px, 14vw, 160px) clamp(48px, 10%, 140px) 0',
+          y: contentY,
+        }}
+      >
+        {/* Editorial top bar */}
+        <motion.div
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 1.0, ease: EASE, delay: 0.3 }}
+          style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            borderTop: '1px solid rgba(201,169,110,0.18)',
+            paddingTop: '14px', marginBottom: '28px',
+            transformOrigin: 'left',
+          }}
+        >
+          <span style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '0.5rem', letterSpacing: '0.38em', textTransform: 'uppercase',
+            color: 'rgba(201,169,110,0.42)',
+          }}>
+            maison8puro — Haircare Italiano
+          </span>
+          <span style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '0.5rem', letterSpacing: '0.28em', textTransform: 'uppercase',
+            color: 'rgba(201,169,110,0.28)',
+          }}>
+            Est. 2024
           </span>
         </motion.div>
 
         {/* Headline */}
-        <motion.h1
-          variants={heroItem}
-          aria-label={`${c.tagline} ${c.tagline2} ${c.tagline3}`}
-          style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(4rem, 9.5vw, 8.5rem)', fontWeight: 300, lineHeight: 0.9, letterSpacing: '-0.025em', margin: '0 0 32px' }}
+        <h1 aria-label="Capelli liberi." style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, lineHeight: 0.88, marginBottom: '40px' }}>
+          <LineReveal delay={0.5}>
+            <span style={{ fontSize: 'clamp(5.5rem, 13vw, 11rem)', color: '#FAFAF8', display: 'block' }}>
+              Capelli
+            </span>
+          </LineReveal>
+          <LineReveal delay={0.68}>
+            <span style={{ fontSize: 'clamp(5.5rem, 13vw, 11rem)', color: '#C9A96E', fontStyle: 'italic', display: 'block' }}>
+              liberi.
+            </span>
+          </LineReveal>
+        </h1>
+
+        {/* Bottom row */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: EASE, delay: 1.05 }}
+          style={{
+            display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
+            flexWrap: 'wrap', gap: '28px', marginBottom: '36px',
+          }}
         >
-          {[
-            { text: c.tagline,  style: { color: '#0B2545' } },
-            { text: c.tagline2, style: { color: '#0B2545' } },
-            { text: c.tagline3, style: { color: '#C9A96E', fontStyle: 'italic' as const } },
-          ].map(({ text, style }, i) => (
-            <span key={i} style={{ display: 'block', ...style }}>{text}</span>
-          ))}
-        </motion.h1>
+          <p style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 'clamp(0.78rem, 1.2vw, 0.92rem)', fontWeight: 300, lineHeight: 1.75,
+            color: 'rgba(250,246,240,0.32)', maxWidth: '38ch',
+          }}>
+            Formula naturale al 100%.<br />
+            SLES-free · Parabeni-free · Siliconi-free.
+          </p>
 
-        {/* Divider */}
-        <motion.div variants={heroItem} style={{ width: '48px', height: '1px', background: 'linear-gradient(90deg, #C9A96E, transparent)', marginBottom: '24px' }} />
-
-        {/* Subtitle */}
-        <motion.p
-          variants={heroItem}
-          style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 'clamp(0.9rem, 1.4vw, 1.05rem)', fontWeight: 300, lineHeight: 1.75, color: 'rgba(11,37,69,0.5)', maxWidth: '46ch', marginBottom: '44px' }}
-        >
-          {c.subtitle}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div variants={heroItem} style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
-          <Link
-            ref={btn1Ref}
-            href="/prodotti"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '15px 36px', background: '#0B2545', color: '#FAFAF8', fontFamily: "'DM Sans', sans-serif", fontSize: '0.68rem', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', transition: 'background 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)' }}
-            onMouseEnter={e => { e.currentTarget.style.background = '#1A3A6B'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(11,37,69,0.2)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = '#0B2545'; e.currentTarget.style.boxShadow = 'none' }}
-          >
-            {c.cta} <span style={{ fontSize: '1rem' }}>→</span>
-          </Link>
-          <Link
-            ref={btn2Ref}
-            href="/trade"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '14px 32px', background: 'transparent', color: 'rgba(11,37,69,0.65)', fontFamily: "'DM Sans', sans-serif", fontSize: '0.68rem', fontWeight: 400, letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none', border: '1px solid rgba(11,37,69,0.2)', transition: 'border-color 0.3s ease, color 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)' }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = '#C9A96E'; e.currentTarget.style.color = '#C9A96E' }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(11,37,69,0.2)'; e.currentTarget.style.color = 'rgba(11,37,69,0.65)' }}
-          >
-            {c.ctaSecondary}
-          </Link>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div variants={heroItem} style={{ display: 'flex', gap: '48px', marginTop: '72px' }}>
-          {[
-            { n: '100%', label: 'Ingredienti naturali' },
-            { n: '0',    label: 'SLES · Parabeni · Siliconi' },
-            { n: '4',    label: 'Linee di trattamento' },
-          ].map(({ n, label }) => (
-            <div key={label}>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 'clamp(1.6rem, 2.5vw, 2.2rem)', fontWeight: 300, color: '#0B2545', lineHeight: 1, marginBottom: '4px' }}>{n}</p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.65rem', fontWeight: 400, letterSpacing: '0.08em', color: 'rgba(11,37,69,0.4)' }}>{label}</p>
-            </div>
-          ))}
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <Link
+              href="/prodotti"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                padding: '14px 32px',
+                background: '#C9A96E', color: '#071830',
+                fontFamily: "'DM Sans', sans-serif", fontSize: '0.65rem', fontWeight: 600,
+                letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none',
+                transition: 'background 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
+              }}
+              onMouseEnter={e => {
+                const el = e.currentTarget
+                el.style.background = '#ddb87a'
+                el.style.boxShadow = '0 10px 36px rgba(201,169,110,0.28)'
+                el.style.transform = 'translateY(-2px)'
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget
+                el.style.background = '#C9A96E'
+                el.style.boxShadow = 'none'
+                el.style.transform = 'none'
+              }}
+            >
+              Scopri i Prodotti →
+            </Link>
+            <Link
+              href="/trade"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                padding: '13px 28px',
+                background: 'transparent', color: 'rgba(250,246,240,0.45)',
+                fontFamily: "'DM Sans', sans-serif", fontSize: '0.65rem', fontWeight: 400,
+                letterSpacing: '0.2em', textTransform: 'uppercase', textDecoration: 'none',
+                border: '1px solid rgba(250,246,240,0.14)',
+                transition: 'border-color 0.3s ease, color 0.3s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1)',
+              }}
+              onMouseEnter={e => {
+                const el = e.currentTarget
+                el.style.borderColor = 'rgba(201,169,110,0.4)'
+                el.style.color = '#C9A96E'
+                el.style.transform = 'translateY(-2px)'
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget
+                el.style.borderColor = 'rgba(250,246,240,0.14)'
+                el.style.color = 'rgba(250,246,240,0.45)'
+                el.style.transform = 'none'
+              }}
+            >
+              Trade / B2B
+            </Link>
+          </div>
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
-      <div aria-hidden="true" style={{ position: 'absolute', bottom: '60px', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', animation: 'fade-in 1s ease 2s both' }}>
-        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.55rem', letterSpacing: '0.28em', color: 'rgba(11,37,69,0.3)', textTransform: 'uppercase' }}>Scroll</span>
-        <div style={{ width: '1px', height: '40px', background: 'linear-gradient(to bottom, rgba(11,37,69,0.4), transparent)', animation: 'scrollPulse 2s ease-in-out infinite' }} />
-      </div>
-
-      {/* Marquee */}
-      <div aria-hidden="true" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '44px', borderTop: '1px solid rgba(11,37,69,0.08)', background: 'rgba(245,238,230,0.85)', backdropFilter: 'blur(12px)', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+      {/* Marquee bar */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'relative', zIndex: 10,
+          height: '44px',
+          borderTop: '1px solid rgba(201,169,110,0.1)',
+          background: 'rgba(7,24,48,0.7)',
+          backdropFilter: 'blur(16px)',
+          display: 'flex', alignItems: 'center', overflow: 'hidden',
+          flexShrink: 0,
+        }}
+      >
         <div className="marquee-track" style={{ display: 'flex', alignItems: 'center' }}>
-          {marqueeItems.map((item, i) => (
-            <span key={i} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '0.58rem', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: i % 3 === 0 ? '#C9A96E' : 'rgba(11,37,69,0.35)', padding: '0 28px', whiteSpace: 'nowrap' }}>
+          {MARQUEE.map((item, i) => (
+            <span
+              key={i}
+              style={{
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: '0.55rem', fontWeight: 500,
+                letterSpacing: '0.26em', textTransform: 'uppercase',
+                color: i % 3 === 0 ? '#C9A96E' : 'rgba(250,246,240,0.22)',
+                padding: '0 28px', whiteSpace: 'nowrap',
+              }}
+            >
               {item}
-              {i < marqueeItems.length - 1 && <span style={{ color: 'rgba(201,169,110,0.3)', margin: '0 4px' }}>·</span>}
+              {i < MARQUEE.length - 1 && (
+                <span style={{ color: 'rgba(201,169,110,0.18)', margin: '0 4px' }}>·</span>
+              )}
             </span>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @keyframes scrollPulse {
-          0%, 100% { transform: scaleY(1); opacity: 0.5; }
-          50%       { transform: scaleY(0.55); opacity: 0.2; }
-        }
-      `}</style>
     </section>
   )
 }

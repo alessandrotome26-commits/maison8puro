@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { LoadingScreen } from '@/components/ui/LoadingScreen'
+import { IntroOverlay } from '@/components/ui/IntroOverlay'
 import { LenisProvider } from '@/components/providers/LenisProvider'
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="it" className="h-full">
       <body className="min-h-full flex flex-col antialiased">
-        <LoadingScreen />
+        <IntroOverlay />
         <div className="grain-overlay" aria-hidden="true" />
         <LenisProvider>
           <Navbar />
