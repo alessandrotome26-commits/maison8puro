@@ -1,5 +1,4 @@
 import { Hero } from '@/components/home/Hero'
-import { JewelDivider } from '@/components/ui/JewelDivider'
 import { PressStrip } from '@/components/home/PressStrip'
 import { BrandStory } from '@/components/home/BrandStory'
 import { ProductLines } from '@/components/home/ProductLines'
@@ -13,7 +12,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <JewelDivider />
       <PressStrip />
       <BrandStory />
       <StatsSection />
