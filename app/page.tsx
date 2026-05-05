@@ -1,6 +1,6 @@
 import { Hero } from '@/components/home/Hero'
 import { PressStrip } from '@/components/home/PressStrip'
-import { BrandStory } from '@/components/home/BrandStory'
+import { EightMeaning } from '@/components/home/EightMeaning'
 import { ProductLines } from '@/components/home/ProductLines'
 import { IngredientsShowcase } from '@/components/home/IngredientsShowcase'
 import { Testimonials } from '@/components/home/Testimonials'
@@ -13,7 +13,7 @@ export default function HomePage() {
     <>
       <Hero />
       <PressStrip />
-      <BrandStory />
+      <EightMeaning />
       <StatsSection />
       <ProductLines />
       <IngredientsShowcase />
